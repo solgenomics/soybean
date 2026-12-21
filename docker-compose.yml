@@ -3,15 +3,15 @@ version: "3.7"
 services:
   breedbase:
 
-    image: breedbase/breedbase:v1.10 
+    image: breedbase/breedbase:latest  
 
     container_name: breedbase_soybean_web
-    restart: always
+    restart: unless-stopped
     ports:
       - 8106:8080
     volumes:
       - type: bind
-        source: /export/prod/public_ars_soybean
+        source: /export/prod/public_soybean
         target: /home/production/volume
       - type: bind
         source: empty_db_without.test_users.sql
